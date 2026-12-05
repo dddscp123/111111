@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>羅布樂思學位專賣店 | 全港最齊全Roblox學位頒發中心</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlue: '#003B95',
+            brandDarkBlue: '#002A6E',
+            brandYellow: '#FFD200',
+            brandYellowHover: '#F5C400',
+            brandBg: '#F4F7FA',
+            neonCyan: '#00F0FF',
+            cyberBg: '#020817',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            tech: ['"Inter"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #020817;
+      color: #E2E8F0;
+    }
+    body {
+      font-family: 'Noto Sans TC', 'Inter', sans-serif;
+      background-image:
+        radial-gradient(circle at 12% 12%, rgba(0, 240, 255, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(0, 59, 149, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 75% 78%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 25% 85%, rgba(255, 210, 0, 0.08) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    /* 未來感動態賽博透視網格背景 */
+    .cyber-grid-bg {
+      background-size: 40px 40px;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.07) 1px, transparent 1px);
+    }
+
+    /* 細膩掃描線質感疊層 */
+    .cyber-scanlines {
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 240, 255, 0.025) 4px
+      );
+    }
+
+    /* 玻璃擬態科幻卡片 */
+    .cyber-glass {
+      background: linear-gradient(145deg, rgba(10, 26, 62, 0.84) 0%, rgba(4, 12, 32, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(0, 240, 255, 0.28);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .cyber-glass-gold {
+      background: linear-gradient(145deg, rgba(14, 34, 78, 0.88) 0%, rgba(5, 14, 38, 0.94) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 210, 0, 0.42);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 210, 0, 0.12);
+    }
+
+    /* 卡片懸停全息發光浮動效果 */
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 240, 255, 0.72);
+      box-shadow: 0 18px 44px -8px rgba(0, 240, 255, 0.28), 0 0 24px rgba(0, 240, 255, 0.18);
+    }
+
+    /* HUD 四角瞄準框裝飾線 */
+    .hud-corners {
+      position: relative;
+    }
+    .hud-corners::before,
+    .hud-corners::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    .hud-corners::before {
+      top: -1px;
+      left: -1px;
+      border-top: 2px solid #00F0FF;
+      border-left: 2px solid #00F0FF;
+    }
+    .hud-corners::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 2px solid #FFD200;
+      border-right: 2px solid #FFD200;
+    }
+
+    /* 全息軌道旋轉動畫 */
+    @keyframes orbitSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-orbit-slow {
+      animation: orbitSpinSlow 22s linear infinite;
+    }
+    .animate-orbit-reverse {
+      animation: orbitSpinReverse 15s linear infinite;
+    }
+    .animate-float {
+      animation: floatY 4.2s ease-in-out infinite;
+    }
+
+    /* 遙測跑馬燈動畫 */
+    @keyframes marqueeTicker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeTicker 28s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 全息掃描線動畫 */
+    .holo-scan-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+    .holo-scan-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.95), rgba(255, 210, 0, 0.95), transparent);
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.95);
+      animation: scanMove 3.2s linear infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+    @keyframes scanMove {
+      0% { top: -5%; opacity: 0; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { top: 105%; opacity: 0; }
+    }
+
+    /* 霓虹發光文字 */
+    .text-neon-glow {
+      text-shadow: 0 0 24px rgba(0, 240, 255, 0.5), 0 0 48px rgba(0, 128, 255, 0.3);
+    }
+    .text-gold-glow {
+      text-shadow: 0 0 20px rgba(255, 210, 0, 0.55);
+    }
+
+    /* 進場動畫 */
+    .fade-in {
+      animation: fadeIn 0.32s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 隱藏水平滾動條但保留順暢滾動 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ============================================================
+       RWD 響應式網頁設計 Media Queries (<640px / 640-1024px / >1024px)
+       ============================================================ */
+    @media (max-width: 639px) {
+      .hero-title-rwd {
+        font-size: 1.85rem !important;
+        line-height: 1.28 !important;
+      }
+      .review-card-rwd {
+        width: 85vw !important;
+        max-width: 320px !important;
+        padding: 1.25rem !important;
+      }
+      .touch-target-rwd {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .cart-drawer-rwd {
+        width: 100vw !important;
+        max-width: 100vw !important;
+      }
+    }
+
+    @media (min-width: 640px) and (max-width: 1024px) {
+      .hero-title-rwd {
+        font-size: 2.55rem !important;
+      }
+      .review-card-rwd {
+        width: 340px !important;
+      }
+      .shop-grid-rwd {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1025px) {
+      .hero-title-rwd {
+        font-size: 3.25rem !important;
+      }
+      .review-card-rwd {
+        width: 370px !important;
+      }
+      .shop-grid-rwd {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between cyber-grid-bg cyber-scanlines selection:bg-neonCyan selection:text-cyberBg">
+
+  <!-- 頂部未來科幻深藍導覽列 (RWD 自適應) -->
+  <header class="bg-[#031230]/92 backdrop-blur-xl border-b border-cyan-400/35 text-white sticky top-0 z-40 shadow-[0_6px_32px_rgba(0,240,255,0.16)] w-full">
+    <!-- 頂部微光狀態條 -->
+    <div class="bg-gradient-to-r from-[#001F54] via-[#07307A] to-[#001F54] border-b border-cyan-400/25 px-4 py-1.5 text-[11px] font-tech tracking-widest text-cyan-200 flex items-center justify-between max-w-full">
+      <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+        <span class="flex items-center space-x-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block"></span>
+          <span>SYS.ONLINE // 2026.ACADEMY.NODE-HK</span>
+        </span>
+        <span class="hidden sm:inline text-brandYellow font-bold">ROBLOXIA QUANTUM ACADEMIC REGISTRY • BLOCKCHAIN VERIFIED</span>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        
+        <!-- 左側：商店 Logo 與量子金發光店名 -->
+        <button onclick="navigateTo('home')" class="flex items-center space-x-2.5 sm:space-x-3.5 text-left focus:outline-none group touch-target-rwd">
+          <!-- 羅布樂思方塊學士帽全息 SVG 徽章 -->
+          <div class="relative w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-[#003B95] to-[#06183D] border border-cyan-400/60 rounded-xl flex items-center justify-center group-hover:border-brandYellow group-hover:shadow-[0_0_20px_rgba(0,240,255,0.55)] transition shrink-0">
+            <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-neonCyan shadow-[0_0_8px_#00F0FF]"></span>
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 text-brandYellow" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="7" y="7" width="18" height="18" rx="2.5" transform="rotate(-12 16 16)" fill="currentColor"/>
+              <rect x="13.5" y="13.5" width="5" height="5" rx="0.8" transform="rotate(-12 16 16)" fill="#030712"/>
+              <path d="M23 6L27 11" stroke="#00F0FF" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="27" cy="11.5" r="1.8" fill="#00F0FF"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block text-brandYellow text-gold-glow font-black text-base sm:text-xl md:text-2xl tracking-wide truncate max-w-[195px] sm:max-w-none">
+              羅布樂思學位專賣店
+            </span>
+            <span class="hidden sm:flex items-center space-x-1.5 text-[10px] font-tech tracking-[0.22em] text-cyan-300/90">
+              <span>CYBER ACADEMIC PORTAL</span>
+              <span class="text-brandYellow">•</span>
+              <span>V4.2</span>
+            </span>
+          </div>
+        </button>
+
+        <!-- 右側：桌面版導覽選單與購物車按鈕 -->
+        <div class="hidden md:flex items-center space-x-2 lg:space-x-3">
+          <nav id="desktop-nav" class="flex items-center space-x-1 lg:space-x-1.5 bg-[#041029]/80 p-1.5 rounded-xl border border-cyan-500/25">
+            <button data-page="home" onclick="navigateTo('home')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition">首頁</button>
+            <button data-page="shop" onclick="navigateTo('shop')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition">選購學位</button>
+            <button data-page="catalog" onclick="navigateTo('catalog')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition">學位圖鑑</button>
+            <button data-page="about" onclick="navigateTo('about')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition">關於我們</button>
+            <button data-page="contact" onclick="navigateTo('contact')" class="nav-btn px-4 py-2 rounded-lg text-sm font-bold transition">聯絡我們</button>
+          </nav>
+
+          <!-- 購物車按鈕 -->
+          <button onclick="toggleCart(true)" class="relative ml-2 bg-gradient-to-r from-[#062259] to-[#0A317A] hover:from-[#082C70] hover:to-[#0E3D96] border border-cyan-400/60 text-white px-4 py-2.5 rounded-xl flex items-center space-x-2 text-sm font-bold transition shadow-[0_0_18px_rgba(0,240,255,0.25)]">
+            <svg class="w-5 h-5 text-neonCyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span>購物車</span>
+            <span id="cart-badge-desktop" class="bg-brandYellow text-cyberBg text-xs font-black px-2 py-0.5 rounded-full shadow-[0_0_10px_rgba(255,210,0,0.6)]">0</span>
+          </button>
+        </div>
+
+        <!-- 手機版右側：購物車與漢堡選單按鈕 -->
+        <div class="flex items-center space-x-2 md:hidden">
+          <button onclick="toggleCart(true)" aria-label="開啟購物車" class="relative bg-[#062259] border border-cyan-400/50 px-3 py-2 rounded-xl text-white flex items-center space-x-1.5 touch-target-rwd">
+            <svg class="w-5 h-5 text-neonCyan" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="cart-badge-mobile" class="bg-brandYellow text-cyberBg text-xs font-black px-1.5 py-0.5 rounded-full">0</span>
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="切換主選單" class="p-2.5 rounded-xl bg-[#06183D] border border-cyan-400/40 text-cyan-300 hover:bg-cyan-950 focus:outline-none touch-target-rwd flex items-center justify-center">
+            <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 手機版摺疊下拉選單 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#041029]/98 backdrop-blur-xl border-t border-cyan-500/30 px-4 pt-2 pb-4 space-y-1.5 shadow-2xl">
+      <button data-page="home" onclick="navigateTo('home'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-bold touch-target-rwd">首頁</button>
+      <button data-page="shop" onclick="navigateTo('shop'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-bold touch-target-rwd">選購學位</button>
+      <button data-page="catalog" onclick="navigateTo('catalog'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-bold touch-target-rwd">學位圖鑑</button>
+      <button data-page="about" onclick="navigateTo('about'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-bold touch-target-rwd">關於我們</button>
+      <button data-page="contact" onclick="navigateTo('contact'); toggleMobileMenu()" class="mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-bold touch-target-rwd">聯絡我們</button>
+    </div>
+  </header>
+
+  <!-- 主要內容區塊 (SPA 動態切換檢視) -->
+  <main id="app-content" class="flex-grow w-full">
+    <!-- 內容將由 JavaScript 渲染 -->
+  </main>
+
+  <!-- 浮動 AI 學術導師終端按鈕與對話窗 -->
+  <div class="fixed bottom-4 sm:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end">
+    <div id="ai-advisor-panel" class="hidden mb-3 w-[88vw] max-w-sm cyber-glass-gold hud-corners rounded-2xl p-4 sm:p-5 shadow-[0_16px_48px_rgba(0,0,0,0.75)] fade-in">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-amber-400/25">
+        <div class="flex items-center space-x-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 border border-neonCyan flex items-center justify-center text-lg">🤖</div>
+          <div>
+            <h4 class="text-sm font-black text-brandYellow">大衛校長 AI 升學導師</h4>
+            <span class="text-[10px] font-tech text-emerald-400 flex items-center space-x-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+              <span>QUANTUM ADVISOR READY</span>
+            </span>
+          </div>
+        </div>
+        <button onclick="toggleAiAdvisor(false)" aria-label="關閉導師視窗" class="text-slate-400 hover:text-white p-1.5 rounded-lg bg-white/5">✕</button>
+      </div>
+
+      <div id="ai-advisor-messages" class="space-y-2.5 max-h-52 overflow-y-auto text-xs sm:text-sm pr-1 mb-3">
+        <div class="bg-[#040B1A]/90 border border-cyan-500/30 rounded-xl p-3 text-slate-200 leading-relaxed">
+          歡迎來到<strong class="text-brandYellow">羅布樂思未來學府</strong>！請點擊下方快速問題，我將為您分析最適合的學位路線：
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-1.5">
+        <button onclick="askAiAdvisor('newbie')" class="text-left text-xs bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/40 text-cyan-200 px-3 py-2 rounded-lg transition">
+          ▸ 我是新手玩家，應該由哪個學位開始？
+        </button>
+        <button onclick="askAiAdvisor('dev')" class="text-left text-xs bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/40 text-cyan-200 px-3 py-2 rounded-lg transition">
+          ▸ 我想學寫 Luau 腳本開發遊戲，推薦哪款？
+        </button>
+        <button onclick="askAiAdvisor('phd')" class="text-left text-xs bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-brandYellow px-3 py-2 rounded-lg transition">
+          ▸ 「羅布樂思博士學位」有什麼專屬榮譽？
+        </button>
+      </div>
+    </div>
+
+    <button onclick="toggleAiAdvisor()" aria-label="開啟 AI 升學導師" class="group flex items-center space-x-2.5 bg-gradient-to-r from-[#003B95] to-[#08245C] hover:from-[#004BB8] hover:to-[#0C317A] border-2 border-neonCyan text-white px-4 py-3 rounded-full shadow-[0_0_25px_rgba(0,240,255,0.4)] transition touch-target-rwd">
+      <span class="text-xl">🤖</span>
+      <span class="text-xs sm:text-sm font-black text-brandYellow">AI 升學導師</span>
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+    </button>
+  </div>
+
+  <!-- 浮動 Toast 提示訊息 -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-24 right-4 sm:right-6 left-4 sm:left-auto z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- 購物車側邊抽屜 (RWD：手機全寬 w-full，平板桌面 max-w-md) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 w-full sm:max-w-md cart-drawer-rwd bg-[#050E24] border-l border-cyan-500/40 shadow-[0_0_50px_rgba(0,240,255,0.24)] flex flex-col justify-between z-10 text-slate-100">
+      <!-- 購物車標頭 -->
+      <div class="bg-gradient-to-r from-[#061A42] to-[#0A2B6B] border-b border-cyan-400/35 px-5 sm:px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center space-x-2.5">
+          <span class="text-xl">🛸</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-brandYellow">學位量子選購清單</h2>
+            <span class="block text-[10px] font-tech text-cyan-300 tracking-widest">DEGREE CART TERMINAL</span>
+          </div>
+        </div>
+        <button onclick="toggleCart(false)" aria-label="關閉購物車" class="text-cyan-300 hover:text-white p-2 rounded-lg bg-white/5 hover:bg-white/10 touch-target-rwd flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 購物車商品列表 -->
+      <div id="cart-items-container" class="flex-grow overflow-y-auto p-4 sm:p-6 space-y-4">
+        <!-- 動態填入購物車項目 -->
+      </div>
+
+      <!-- 購物車結帳底部 (含證書刻印姓名輸入) -->
+      <div class="border-t border-cyan-500/30 bg-[#030A1A] p-4 sm:p-6 space-y-3.5">
+        <div>
+          <label for="student-engrave-name" class="block text-xs font-bold text-cyan-300 mb-1">
+            ✍️ 證書全息刻印姓名 / Roblox ID（選填）
+          </label>
+          <input id="student-engrave-name" type="text" placeholder="例如：Builderman_HK 或 您的真實姓名" class="w-full px-3.5 py-2.5 rounded-xl bg-[#071430] border border-cyan-500/35 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-brandYellow" />
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-400">
+            <span>學位總數量</span>
+            <span id="cart-total-count" class="font-bold text-white">0 項</span>
+          </div>
+          <div class="flex justify-between text-slate-400">
+            <span>Robux 折算總計</span>
+            <span id="cart-total-robux" class="font-bold text-emerald-400">R$ 0</span>
+          </div>
+          <div class="flex justify-between text-base font-black text-neonCyan pt-2 border-t border-cyan-500/20">
+            <span>應付總金額</span>
+            <span id="cart-total-hkd" class="text-brandYellow text-lg">HK$ 0</span>
+          </div>
+        </div>
+        <button id="checkout-btn" onclick="handleCheckout()" class="w-full bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black py-3.5 px-6 rounded-xl shadow-[0_0_24px_rgba(255,210,0,0.4)] transition flex items-center justify-center space-x-2 disabled:opacity-40 disabled:cursor-not-allowed touch-target-rwd">
+          <span>立即結帳並頒發全息學位</span>
+          <span>🎓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 正式全息學位頒發確認彈窗 (Modal) -->
+  <div id="certificate-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeCertificateModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm"></div>
+    <div class="relative cyber-glass-gold hud-corners rounded-2xl max-w-lg w-full p-5 sm:p-8 z-10 fade-in text-center max-h-[92vh] overflow-y-auto text-white holo-scan-wrapper">
+      <div class="holo-scan-line"></div>
+      <div class="w-16 h-16 bg-gradient-to-br from-cyan-500/30 to-blue-600/30 border-2 border-brandYellow text-brandYellow rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4 text-3xl shadow-[0_0_28px_rgba(255,210,0,0.45)]">
+        🎓
+      </div>
+      <span class="inline-block bg-cyan-500/20 border border-cyan-400/40 text-neonCyan text-[11px] font-tech font-bold px-3 py-1 rounded-full tracking-widest uppercase mb-2">
+        ROBLOX QUANTUM EDUCATION COUNCIL
+      </span>
+      <h3 class="text-xl sm:text-2xl font-black text-brandYellow text-gold-glow mb-1">正式全息學位頒發確認</h3>
+      <p class="text-xs sm:text-sm text-slate-300 mb-3">
+        頒發對象：<strong id="cert-recipient-name" class="text-neonCyan text-base">羅布樂思傑出學員</strong>
+      </p>
+
+      <div id="certificate-list" class="bg-[#030A1A]/95 border border-cyan-500/35 rounded-xl p-3.5 sm:p-4 text-left space-y-2 mb-4 sm:mb-5 max-h-48 overflow-y-auto">
+        <!-- 動態顯示結帳的學位項目 -->
+      </div>
+
+      <div class="text-xs text-slate-300 flex flex-col sm:flex-row items-center justify-between gap-1 border-t border-cyan-500/25 pt-3 mb-5 sm:mb-6 font-tech">
+        <span>CERT ID: <strong id="cert-serial" class="text-neonCyan">RBX-2026-88412</strong></span>
+        <span>CHANCELLOR: <strong class="text-brandYellow">大衛校長簽章 ✓</strong></span>
+      </div>
+
+      <button onclick="closeCertificateModal()" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold py-3 rounded-xl shadow-[0_0_20px_rgba(0,240,255,0.35)] transition touch-target-rwd">
+        確認領取並返回商店
+      </button>
+    </div>
+  </div>
+
+  <!-- 單一學位詳細規格全息檢視彈窗 -->
+  <div id="degree-detail-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeDegreeDetailModal()" class="fixed inset-0 bg-black/85 backdrop-blur-sm"></div>
+    <div id="degree-detail-content" class="relative cyber-glass hud-corners rounded-2xl max-w-xl w-full p-5 sm:p-7 z-10 fade-in max-h-[92vh] overflow-y-auto text-white">
+      <!-- 動態填入單一學位詳細資料 -->
+    </div>
+  </div>
+
+  <!-- 客戶曬圖與正取錄取認證大圖檢視彈窗 (Image Lightbox Modal) -->
+  <div id="image-lightbox-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeLightbox()" class="fixed inset-0 bg-black/85 backdrop-blur-sm"></div>
+    <div class="relative cyber-glass hud-corners rounded-2xl max-w-2xl w-full p-3.5 sm:p-5 z-10 fade-in">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center space-x-2 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-neonCyan shrink-0"></span>
+          <span id="lightbox-caption" class="text-xs sm:text-sm font-extrabold text-brandYellow truncate">全息認證原圖預覽</span>
+        </div>
+        <button onclick="closeLightbox()" aria-label="關閉預覽" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-cyan-300 flex items-center justify-center font-bold transition shrink-0">
+          ✕
+        </button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-[#02050D] border border-cyan-500/30 holo-scan-wrapper">
+        <div class="holo-scan-line"></div>
+        <img id="lightbox-img" src="" alt="羅布樂思大學錄取認證原圖" class="w-full h-auto max-h-[76vh] object-contain mx-auto" />
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部未來科幻深藍頁尾 -->
+  <footer class="bg-[#03102B] border-t border-cyan-500/35 text-slate-300 py-8 mt-14 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-6 border-b border-cyan-500/20">
+        <div class="flex items-center space-x-3">
+          <span class="text-2xl">🎓</span>
+          <div>
+            <div class="font-black text-brandYellow text-base sm:text-lg">羅布樂思學位專賣店</div>
+            <div class="text-xs text-slate-400">全港首屈一指元宇宙未來學府認證中心 • 大衛校長官方授權</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 text-xs font-bold">
+          <button onclick="navigateTo('home')" class="hover:text-neonCyan transition">首頁</button>
+          <span class="text-slate-600">|</span>
+          <button onclick="navigateTo('shop')" class="hover:text-neonCyan transition">選購學位</button>
+          <span class="text-slate-600">|</span>
+          <button onclick="navigateTo('catalog')" class="hover:text-neonCyan transition">學位圖鑑</button>
+          <span class="text-slate-600">|</span>
+          <button onclick="navigateTo('about')" class="hover:text-neonCyan transition">關於我們</button>
+          <span class="text-slate-600">|</span>
+          <button onclick="navigateTo('contact')" class="hover:text-neonCyan transition">聯絡我們</button>
+        </div>
+      </div>
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs tracking-wide">
+        <div class="font-bold text-slate-300">
+          © 2026 <span class="text-brandYellow">羅布樂思學位專賣店</span> | 版權所有
+        </div>
+        <div class="font-tech text-[11px] text-cyan-400/80">
+          ROBLOXIA DEGREE REGISTRY • QUANTUM VERIFIED SYSTEM
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 核心應用程式邏輯 -->
+  <script>
+    // 將 UTF-8 SVG 字串無損編碼為瀏覽器 100% 可即時離線載入的 Data URI
+    function svgToDataUri(svgString) {
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString.trim());
+    }
+
+    // 1. 高精細重繪用戶提供的「Roblox大学录取通知」紅金喜慶全息圖檔
+    function createAdmissionNoticeDataUri(options = {}) {
+      const studentLine = options.studentLine || '亲爱的同学：祝贺你被Roblox大学正式录取！';
+      const departmentTag = options.departmentTag || '';
+      const reportDate = options.reportDate || '新生报到时间：2026年9月1日';
+      const chancellor = options.chancellor || '校长签名：大卫';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+          <defs>
+            <radialGradient id="redBg" cx="50%" cy="42%" r="65%">
+              <stop offset="0%" stop-color="#E62419"/>
+              <stop offset="55%" stop-color="#BA130B"/>
+              <stop offset="100%" stop-color="#7D0703"/>
+            </radialGradient>
+            <linearGradient id="goldText" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFF6B3"/>
+              <stop offset="45%" stop-color="#FFD43B"/>
+              <stop offset="100%" stop-color="#D98A00"/>
+            </linearGradient>
+            <linearGradient id="bluePanel" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E62EC"/>
+              <stop offset="50%" stop-color="#0D47C9"/>
+              <stop offset="100%" stop-color="#072B85"/>
+            </linearGradient>
+            <linearGradient id="rbxLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#CBD5E1"/>
+            </linearGradient>
+            <filter id="dropShadow" x="-10%" y="-10%" width="125%" height="125%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#450402" flood-opacity="0.75"/>
+            </filter>
+            <filter id="logoShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#031545" flood-opacity="0.65"/>
+            </filter>
+          </defs>
+
+          <!-- 紅金喜慶背景與光暈 -->
+          <rect width="800" height="500" fill="url(#redBg)"/>
+          <circle cx="400" cy="110" r="240" fill="#FF6B35" opacity="0.18"/>
+          <rect x="14" y="14" width="772" height="472" rx="14" fill="none" stroke="#FFD43B" stroke-width="2" stroke-opacity="0.45"/>
+
+          <!-- 頂部金色立體大標題 -->
+          <text x="400" y="78" text-anchor="middle" font-family="'Noto Sans TC', 'Microsoft YaHei', sans-serif" font-size="48" font-weight="900" letter-spacing="3" fill="url(#goldText)" stroke="#7A3E00" stroke-width="1.5" filter="url(#dropShadow)">
+            Roblox大学录取通知
+          </text>
+
+          <!-- 星芒裝飾分隔線 -->
+          <line x1="270" y1="98" x2="365" y2="98" stroke="#FFD43B" stroke-width="1.5" opacity="0.8"/>
+          <polygon points="400,90 403,96 410,96 404,100 406,107 400,103 394,107 396,100 390,96 397,96" fill="#FFF3A1"/>
+          <polygon points="378,94 380,98 384,98 381,100 382,104 378,102 374,104 375,100 372,98 376,98" fill="#FFD43B"/>
+          <polygon points="422,94 424,98 428,98 425,100 426,104 422,102 418,104 419,100 416,98 420,98" fill="#FFD43B"/>
+          <line x1="435" y1="98" x2="530" y2="98" stroke="#FFD43B" stroke-width="1.5" opacity="0.8"/>
+
+          <!-- 副標題 -->
+          <text x="400" y="132" text-anchor="middle" font-family="'Noto Sans TC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#FFFDF5" filter="url(#dropShadow)">
+            ${studentLine}
+          </text>
+          ${departmentTag ? `
+            <rect x="255" y="143" width="290" height="26" rx="13" fill="#7A0803" stroke="#FFD43B" stroke-width="1.2"/>
+            <text x="400" y="161" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-size="13.5" font-weight="800" fill="#FFD43B">
+              ${departmentTag}
+            </text>
+          ` : ''}
+
+          <!-- 藍色平行四邊形框與金色雙重邊線 -->
+          <polygon points="150,185 745,185 655,425 55,425" fill="url(#bluePanel)" stroke="#FFD43B" stroke-width="4" filter="url(#dropShadow)"/>
+          <polygon points="158,193 732,193 647,417 68,417" fill="none" stroke="#60A5FA" stroke-width="1.5" opacity="0.65"/>
+
+          <!-- 右側白色傾斜 Roblox 方塊標誌 -->
+          <g transform="translate(505, 305) rotate(14)" filter="url(#logoShadow)">
+            <rect x="-78" y="-78" width="156" height="156" rx="10" fill="url(#rbxLogo)"/>
+            <rect x="-24" y="-24" width="48" height="48" rx="4" fill="#0E4AC9"/>
+          </g>
+
+          <!-- 左側經典 Roblox 培根頭男神角色插畫 -->
+          <g transform="translate(105, 145)" filter="url(#dropShadow)">
+            <!-- 雙腿 -->
+            <rect x="44" y="182" width="32" height="82" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+            <rect x="82" y="182" width="32" height="82" rx="4" fill="#1E293B" stroke="#0F172A" stroke-width="2"/>
+            <line x1="79" y1="184" x2="79" y2="262" stroke="#020617" stroke-width="2"/>
+            <!-- 黑色潮流外套與藍色內搭 -->
+            <rect x="38" y="96" width="82" height="90" rx="6" fill="#111827" stroke="#030712" stroke-width="2"/>
+            <rect x="64" y="97" width="30" height="88" fill="#0284C7"/>
+            <!-- 內搭機車圖騰紋理 -->
+            <circle cx="79" cy="134" r="10" fill="none" stroke="#0F172A" stroke-width="2.5"/>
+            <path d="M68 148 L90 148 M72 124 L86 124" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 左右手臂 -->
+            <rect x="12" y="98" width="24" height="72" rx="6" fill="#111827" stroke="#030712" stroke-width="2"/>
+            <rect x="122" y="98" width="24" height="72" rx="6" fill="#111827" stroke="#030712" stroke-width="2"/>
+            <!-- 白色方塊手掌 -->
+            <rect x="13" y="168" width="22" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <rect x="123" y="168" width="22" height="22" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+            <!-- 經典 Man Face 白色頭部 -->
+            <rect x="47" y="28" width="64" height="64" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+            <!-- 濃眉大眼與招牌自信微笑 -->
+            <path d="M56 50 Q64 46 72 50" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M86 50 Q94 46 102 50" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="64" cy="57" rx="4.5" ry="3.2" fill="#0F172A"/>
+            <ellipse cx="94" cy="57" rx="4.5" ry="3.2" fill="#0F172A"/>
+            <path d="M77 62 L75 68 L80 69" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M65 75 Q79 83 94 74" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+            <path d="M73 83 Q79 86 85 83" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
+            <!-- 經典棕色培根髮型 (Pal Hair) -->
+            <path d="M42 46 C38 20, 56 8, 79 10 C102 8, 120 20, 116 46 C113 34, 106 28, 99 35 C94 24, 84 22, 79 33 C74 22, 64 24, 59 35 C52 28, 45 34, 42 46 Z" fill="#6B4226" stroke="#3E2210" stroke-width="2"/>
+            <path d="M52 14 C62 22, 68 28, 72 34 M86 34 C90 28, 96 22, 106 14" stroke="#8C5836" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+
+          <!-- 底部報到時間與校長簽名 -->
+          <text x="52" y="468" font-family="'Noto Sans TC', 'Microsoft YaHei', sans-serif" font-size="21" font-weight="800" fill="#FFFDF5" filter="url(#dropShadow)">
+            ${reportDate}
+          </text>
+          <text x="748" y="468" text-anchor="end" font-family="'Noto Sans TC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="900" fill="#FFFDF5" filter="url(#dropShadow)">
+            ${chancellor}
+          </text>
+        </svg>
+      `;
+      return svgToDataUri(svg);
+    }
+
+    // 2. 為 5 款學位生成專屬高清未來全息電子證書 Data URI
+    function createDegreeCertificateDataUri(deg) {
+      const accentMap = {
+        'deg-1': { primary: '#F59E0B', secondary: '#FDE68A', bg1: '#1E1B18', bg2: '#0F172A' },
+        'deg-2': { primary: '#00F0FF', secondary: '#A5F3FC', bg1: '#062038', bg2: '#040D21' },
+        'deg-3': { primary: '#FFD200', secondary: '#FEF08A', bg1: '#261C05', bg2: '#081229' },
+        'deg-4': { primary: '#38BDF8', secondary: '#BAE6FD', bg1: '#072554', bg2: '#030B1E' },
+        'deg-5': { primary: '#C084FC', secondary: '#F3E8FF', bg1: '#230B42', bg2: '#05081A' }
+      };
+      const palette = accentMap[deg.id] || accentMap['deg-4'];
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380">
+          <defs>
+            <linearGradient id="certBg_${deg.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${palette.bg1}"/>
+              <stop offset="100%" stop-color="${palette.bg2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="380" rx="18" fill="url(#certBg_${deg.id})"/>
+          <rect x="14" y="14" width="612" height="352" rx="12" fill="none" stroke="${palette.primary}" stroke-width="2" stroke-opacity="0.65"/>
+          <rect x="22" y="22" width="596" height="336" rx="8" fill="none" stroke="${palette.secondary}" stroke-width="1" stroke-dasharray="6 4" stroke-opacity="0.4"/>
+
+          <!-- 角落賽博瞄準線 -->
+          <path d="M14 44 L14 14 L44 14 M596 14 L626 14 L626 44 M14 336 L14 366 L44 366 M596 366 L626 366 L626 336" fill="none" stroke="${palette.primary}" stroke-width="4"/>
+
+          <!-- 右側全息軌道環 -->
+          <circle cx="515" cy="190" r="88" fill="none" stroke="${palette.primary}" stroke-width="1.5" stroke-dasharray="8 6" opacity="0.45"/>
+          <circle cx="515" cy="190" r="64" fill="none" stroke="${palette.secondary}" stroke-width="1" opacity="0.35"/>
+          <g transform="translate(515, 190) rotate(-12)">
+            <rect x="-34" y="-34" width="68" height="68" rx="8" fill="${palette.primary}" opacity="0.9"/>
+            <rect x="-11" y="-11" width="22" height="22" rx="2" fill="${palette.bg2}"/>
+          </g>
+
+          <!-- 左側證書文字資訊 -->
+          <text x="44" y="64" font-family="'Inter', monospace" font-size="13" font-weight="700" letter-spacing="2" fill="${palette.primary}">
+            ROBLOXIA QUANTUM ACADEMY // ${deg.rank}
+          </text>
+          <text x="44" y="114" font-family="'Noto Sans TC', sans-serif" font-size="32" font-weight="900" fill="#FFFFFF">
+            ${deg.name}
+          </text>
+          <text x="44" y="144" font-family="'Inter', sans-serif" font-size="14" font-weight="600" fill="${palette.secondary}">
+            ${deg.englishName}
+          </text>
+
+          <line x1="44" y1="168" x2="380" y2="168" stroke="${palette.primary}" stroke-width="1.5" opacity="0.5"/>
+
+          <text x="44" y="200" font-family="'Noto Sans TC', sans-serif" font-size="14" fill="#CBD5E1">
+            認證等級：${deg.rarity}
+          </text>
+          <text x="44" y="228" font-family="'Noto Sans TC', sans-serif" font-size="14" fill="#CBD5E1">
+            戰力指數：${deg.powerIndex} / 100   |   認受度：${deg.authorityScore} / 100
+          </text>
+          <text x="44" y="256" font-family="'Noto Sans TC', sans-serif" font-size="14" fill="#CBD5E1">
+            官方定價：HK$ ${deg.priceHKD.toLocaleString()} / R$ ${deg.priceRobux.toLocaleString()}
+          </text>
+
+          <!-- 底部簽章 -->
+          <rect x="44" y="292" width="195" height="36" rx="8" fill="${palette.primary}" fill-opacity="0.18" stroke="${palette.primary}" stroke-width="1"/>
+          <text x="141" y="315" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-size="13" font-weight="800" fill="${palette.secondary}">
+            校長簽名：大衛 ✓ 官方認證
+          </text>
+        </svg>
+      `;
+      return svgToDataUri(svg);
+    }
+
+    // 5 種販賣貨物資料庫 (嚴格依照指定價格與 Robux 數值)
+    const DEGREES = [
+      {
+        id: 'deg-1',
+        rank: 'LV.1 入門認證',
+        rarity: 'COMMON • 量子初階',
+        name: '羅布樂思低級學位',
+        englishName: 'Roblox Junior Associate Degree',
+        icon: '🥉',
+        badgeColor: 'bg-amber-500/20 text-amber-300 border border-amber-400/40',
+        priceHKD: 180,
+        priceRobux: 400,
+        powerIndex: 25,
+        authorityScore: 30,
+        shortDesc: '適合剛踏入 Roblox 世界的萌新玩家，涵蓋基礎方塊操作、Obby 跑酷通關與基本安全守則。',
+        curriculum: [
+          'Roblox 平台介面與 Avatar 基礎穿搭學',
+          '經典 Obby 障礙跑酷入門與跳躍節奏控制',
+          '基礎社群禮儀與帳號雙重驗證防護'
+        ],
+        targetAudience: '剛註冊帳號或遊戲時數未滿 50 小時的新手玩家',
+        skills: ['基礎移動協調', '防詐騙意識', '角色造型搭配']
+      },
+      {
+        id: 'deg-2',
+        rank: 'LV.2 進階認證',
+        rarity: 'RARE • 藍光進階',
+        name: '羅布樂思中級學位',
+        englishName: 'Roblox Intermediate Diploma',
+        icon: '🥈',
+        badgeColor: 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40',
+        priceHKD: 480,
+        priceRobux: 1100,
+        powerIndex: 48,
+        authorityScore: 52,
+        shortDesc: '進階玩家必備資歷，深入掌握各大熱門遊戲資源分配、交易市場行情與團隊合作。',
+        curriculum: [
+          '熱門遊戲數值倍率與資源效率優化',
+          'Limited 限量飾品市場供需與基礎交易策略',
+          '多人競技（BedWars / Arsenal）團隊戰術配合'
+        ],
+        targetAudience: '已熟悉各類熱門體驗並希望提升戰力與資產的玩家',
+        skills: ['資源管理規劃', '市場價值評估', '團隊協作溝通']
+      },
+      {
+        id: 'deg-3',
+        rank: 'LV.3 精英認證',
+        rarity: 'EPIC • 黃金精英',
+        name: '羅布樂思高級學位',
+        englishName: 'Roblox Senior Honors Degree',
+        icon: '🥇',
+        badgeColor: 'bg-yellow-500/20 text-brandYellow border border-yellow-400/50',
+        priceHKD: 980,
+        priceRobux: 2400,
+        powerIndex: 72,
+        authorityScore: 76,
+        shortDesc: '專為資深核心玩家及初階創作者設計，包含 Roblox Studio 場景搭建與基礎 Lua 腳本邏輯。',
+        curriculum: [
+          'Roblox Studio 3D 地形雕刻與光影氛圍營造',
+          'Luau 程式語言基礎變數、事件觸發與條件判斷',
+          '高難度 Tiered Obby 與精密微操身法訓練'
+        ],
+        targetAudience: '立志成為地圖創作者或伺服器頂尖排行榜高手',
+        skills: ['3D 空間建模', 'Luau 基礎編程', '高階身法微操']
+      },
+      {
+        id: 'deg-4',
+        rank: 'LV.4 高等學府',
+        rarity: 'LEGENDARY • 皇家學士',
+        name: '羅布樂思大學學位',
+        englishName: 'Bachelor of Robloxia Studies',
+        icon: '🎓',
+        badgeColor: 'bg-blue-500/25 text-sky-300 border border-sky-400/50',
+        priceHKD: 2280,
+        priceRobux: 5800,
+        powerIndex: 90,
+        authorityScore: 92,
+        shortDesc: '全港認受性極高的高等教育文憑，完整掌握獨立遊戲開發、DataStore 數據儲存與營運變現。',
+        curriculum: [
+          '完整遊戲架構設計（Client-Server 客戶端與伺服器通訊）',
+          'DataStoreService 玩家存檔系統與防外掛安全驗證',
+          'Gamepass 通行證定價心理學與贊助廣告投放'
+        ],
+        targetAudience: '準備發佈個人原創遊戲並賺取 DevEx 收益的準開發者',
+        skills: ['全端遊戲開發', '網路安全防禦', '產品商業營運']
+      },
+      {
+        id: 'deg-5',
+        rank: 'LV.5 殿堂巔峰',
+        rarity: 'MYTHIC • 至尊博士',
+        name: '羅布樂思博士學位',
+        englishName: 'Ph.D. in Metaverse & Robloxia',
+        icon: '👑',
+        badgeColor: 'bg-purple-500/25 text-purple-300 border border-purple-400/50',
+        priceHKD: 4880,
+        priceRobux: 12800,
+        powerIndex: 100,
+        authorityScore: 100,
+        shortDesc: '羅布樂思學術界最高榮譽殿堂！象徵元宇宙架構大師與百萬級現象遊戲製作人的終極頭銜。',
+        curriculum: [
+          '大型多伺服器同步架構與高併發效能調校',
+          'Blender 高精度網格建模與自訂 PBR 材質渲染',
+          '跨國社群生態系建立與千萬級訪問量遊戲營運實戰'
+        ],
+        targetAudience: '追求頂尖榮耀的元宇宙架構師、工作室主理人與終極收藏家',
+        skills: ['大型架構設計', '頂級美術管線', '元宇宙生態領導']
+      }
+    ];
+
+    // 為每款學位綁定高清離線 SVG 證書圖檔
+    DEGREES.forEach(deg => {
+      deg.certImageUri = createDegreeCertificateDataUri(deg);
+    });
+
+    // 通用「Roblox大学录取通知」高清 Data URI
+    const ROBLOX_ADMISSION_NOTICE_URI = createAdmissionNoticeDataUri();
+
+    // 官方正取錄取認證檔案資料 (100% 離線高清 Data URI，絕不破圖)
+    const ADMISSION_RECORDS = [
+      {
+        id: 'ADM-2026-001',
+        fileCode: 'FILE #01',
+        studentName: '蔡鎮文',
+        statusBadge: '正取・官方核驗通過',
+        university: '羅布樂思大學 (Roblox University)',
+        department: '羅布樂思系 (Roblox Studies)',
+        motto: '一起創造，無限可能！',
+        imageSrc: createAdmissionNoticeDataUri({
+          studentLine: '蔡镇文 同学：祝贺你被Roblox大学正式录取！',
+          departmentTag: '正取學系：羅布樂思大學・羅布樂思系'
+        }),
+        caption: '官方正取錄取認證 #01：蔡鎮文 — 正取 羅布樂思大學・羅布樂思系'
+      },
+      {
+        id: 'ADM-2026-002',
+        fileCode: 'FILE #02',
+        studentName: '王仲銘',
+        statusBadge: '正取・官方核驗通過',
+        university: '羅布樂思大學 (Roblox University)',
+        department: '正港外文系 (Foreign Language Studies)',
+        motto: '一起創造，無限可能！',
+        imageSrc: createAdmissionNoticeDataUri({
+          studentLine: '王仲铭 同学：祝贺你被Roblox大学正式录取！',
+          departmentTag: '正取學系：羅布樂思大學・正港外文系'
+        }),
+        caption: '官方正取錄取認證 #02：王仲銘 — 正取 羅布樂思大學・正港外文系'
+      },
+      {
+        id: 'ADM-2026-003',
+        fileCode: 'FILE #03',
+        studentName: '吳育瑋',
+        statusBadge: '正取・官方核驗通過',
+        university: '羅布樂思大學 (Roblox University)',
+        department: '羅布樂思系 (Roblox Studies)',
+        motto: '一起創造，無限可能！',
+        imageSrc: createAdmissionNoticeDataUri({
+          studentLine: '吴育玮 同学：祝贺你被Roblox大学正式录取！',
+          departmentTag: '正取學系：羅布樂思大學・羅布樂思系'
+        }),
+        caption: '官方正取錄取認證 #03：吳育瑋 — 正取 羅布樂思大學・羅布樂思系'
+      }
+    ];
+
+    // 客戶真實反饋資料 (全 5 星評價，買家曬圖全數採用離線高清 ROBLOX_ADMISSION_NOTICE_URI)
+    const CUSTOMER_REVIEWS = [
+      {
+        id: 'rev-1',
+        author: 'BaconHair_Pro99',
+        avatar: '🧑🏻',
+        degreePurchased: '羅布樂思大學學位',
+        date: '2026-08-28',
+        comment: '下單唔夠5分鐘就收到官方紅色錄取通知書！仲有大衛校長親筆簽名，9月1號準時返 Roblox 大學報到，喺 Brookhaven 拎出嚟曬命成個 server 啲人都羨慕死！',
+        hasImage: true,
+        imageSrc: ROBLOX_ADMISSION_NOTICE_URI,
+        imageCaption: '買家實拍：Roblox大学录取通知（校长签名：大卫）'
+      },
+      {
+        id: 'rev-2',
+        author: 'Kowloon_ObbyKing',
+        avatar: '😎',
+        degreePurchased: '羅布樂思博士學位',
+        date: '2026-09-03',
+        comment: '由低級學位一路讀上博士學位，導師教嘅 Luau 腳本同 DataStore 架構超實用！依家自己寫嘅遊戲已經破十萬人玩，全港最正嘅學位專賣店，五粒星無得頂！',
+        hasImage: false
+      },
+      {
+        id: 'rev-3',
+        author: 'NoobToLegend_HK',
+        avatar: '🎓',
+        degreePurchased: '羅布樂思大學學位',
+        date: '2026-08-30',
+        comment: '一收到張錄取通知即刻影相打卡！培根頭封面真係太有親切感啦，2026年9月1日正式成為 Roblox 大學生，多謝客服細心解答選科問題，服務態度滿分！',
+        hasImage: true,
+        imageSrc: ROBLOX_ADMISSION_NOTICE_URI,
+        imageCaption: '買家實拍：順利獲得2026秋季新生錄取資格！'
+      },
+      {
+        id: 'rev-4',
+        author: 'BloxFruits_Master',
+        avatar: '🏴‍☠️',
+        degreePurchased: '羅布樂思高級學位',
+        date: '2026-09-12',
+        comment: '以前成日畀人呃果實，讀完高級學位嘅市場供需分析同防騙守則之後，資產直接翻咗三倍！送貨頒發速度快到驚人，強烈推薦畀所有香港玩家！',
+        hasImage: false
+      },
+      {
+        id: 'rev-5',
+        author: 'TsimShaTsui_Builder',
+        avatar: '🏗️',
+        degreePurchased: '羅布樂思大學學位',
+        date: '2026-09-15',
+        comment: '幫細佬買咗份羅布樂思大學學位做開學禮物，佢見到張大衛校長簽名嘅紅色錄取通知開心到跳起！證書設計好有質感，性價比超高！',
+        hasImage: true,
+        imageSrc: ROBLOX_ADMISSION_NOTICE_URI,
+        imageCaption: '買家實拍：開學最佳禮物，大衛校長認證！'
+      },
+      {
+        id: 'rev-6',
+        author: 'MiniCube_Girl',
+        avatar: '🎀',
+        degreePurchased: '羅布樂思中級學位',
+        date: '2026-10-02',
+        comment: '原本連基礎跑酷都成日跌落街，攞咗中級學位之後身法微操進步神速，依家仲識得自己用 Roblox Studio 整靚靚地圖，下個目標直衝大學學位！',
+        hasImage: false
+      },
+      {
+        id: 'rev-7',
+        author: 'Newbie_Starter2026',
+        avatar: '🐣',
+        degreePurchased: '羅布樂思低級學位',
+        date: '2026-10-18',
+        comment: '啱啱入坑 Roblox 唔知點玩好，買咗低級學位即刻上手，價錢親民又即時電子頒發證書，好有儀式感，已經準備好繼續進修！',
+        hasImage: false
+      }
+    ];
+
+    // 應用程式狀態
+    let currentPage = 'home';
+    let cart = [];
+    let reviewAutoScrollTimer = null;
+    let isReviewHovered = false;
+    let selectedPreviewDegreeId = 'deg-4';
+
+    // 切換分頁
+    function navigateTo(page) {
+      currentPage = page;
+      updateNavHighlight();
+      renderPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 更新導覽列高亮樣式
+    function updateNavHighlight() {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-page') === currentPage;
+        if (isTarget) {
+          btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-black bg-brandYellow text-cyberBg shadow-[0_0_16px_rgba(255,210,0,0.5)] transition';
+        } else {
+          btn.className = 'nav-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-200 hover:text-neonCyan hover:bg-white/5 transition';
+        }
+      });
+
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-page') === currentPage;
+        if (isTarget) {
+          btn.className = 'mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-black bg-brandYellow text-cyberBg touch-target-rwd';
+        } else {
+          btn.className = 'mobile-nav-btn block w-full text-left px-4 py-3 rounded-xl text-sm font-bold text-slate-200 hover:bg-white/10 touch-target-rwd';
+        }
+      });
+    }
+
+    // 手機版漢堡選單開關
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // 渲染主頁面內容
+    function renderPage() {
+      stopReviewAutoScroll();
+      const container = document.getElementById('app-content');
+      if (currentPage === 'home') {
+        container.innerHTML = renderHomeView();
+        initReviewCarousel();
+      } else if (currentPage === 'shop') {
+        container.innerHTML = renderShopView();
+      } else if (currentPage === 'catalog') {
+        container.innerHTML = renderCatalogView();
+      } else if (currentPage === 'about') {
+        container.innerHTML = renderAboutView();
+      } else if (currentPage === 'contact') {
+        container.innerHTML = renderContactView();
+      }
+    }
+
+    // 首頁互動預覽切換
+    function selectHomeDegreePreview(degId) {
+      selectedPreviewDegreeId = degId;
+      const previewBox = document.getElementById('home-degree-preview-box');
+      if (previewBox) {
+        previewBox.innerHTML = buildHomeDegreePreviewContent(degId);
+      }
+      document.querySelectorAll('.home-tier-pill').forEach(btn => {
+        const active = btn.getAttribute('data-deg') === degId;
+        btn.className = active
+          ? 'home-tier-pill px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-brandYellow text-cyberBg shadow-[0_0_16px_rgba(255,210,0,0.45)] transition flex items-center space-x-1.5'
+          : 'home-tier-pill px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#040E24] border border-cyan-500/30 text-slate-200 hover:border-neonCyan hover:text-neonCyan transition flex items-center space-x-1.5';
+      });
+    }
+
+    function buildHomeDegreePreviewContent(degId) {
+      const deg = DEGREES.find(d => d.id === degId) || DEGREES[3];
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center fade-in">
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${deg.badgeColor}">${deg.rank}</span>
+              <span class="text-xs font-tech text-neonCyan tracking-wider">${deg.rarity}</span>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-brandYellow text-gold-glow flex items-center space-x-2.5">
+              <span>${deg.icon}</span>
+              <span>${deg.name}</span>
+            </h3>
+            <p class="text-xs font-tech text-cyan-300/80">${deg.englishName}</p>
+            <p class="text-sm text-slate-300 leading-relaxed">${deg.shortDesc}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              ${deg.skills.map(s => `<span class="text-xs bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 px-3 py-1 rounded-lg font-bold">✦ ${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-[#030A1A]/90 border border-cyan-400/30 rounded-2xl p-5 space-y-4">
+            <!-- 專屬離線高清全息證書預覽圖 -->
+            <div onclick="openLightbox('${deg.certImageUri}', '${deg.name} — 官方全息電子證書樣張')" class="rounded-xl overflow-hidden border border-cyan-400/35 cursor-pointer group relative holo-scan-wrapper">
+              <div class="holo-scan-line"></div>
+              <img src="${deg.certImageUri}" alt="${deg.name}證書樣張" class="w-full h-auto object-cover group-hover:scale-[1.02] transition duration-300" />
+              <span class="absolute bottom-2 right-2 bg-black/75 border border-cyan-400/40 text-neonCyan text-[10px] font-bold px-2 py-0.5 rounded-md">
+                🔍 點擊檢視證書樣張
+              </span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">元宇宙戰力指數</span>
+                  <span class="text-neonCyan font-tech">${deg.powerIndex} / 100</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" style="width: ${deg.powerIndex}%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span class="text-slate-400">官方學歷認受度</span>
+                  <span class="text-brandYellow font-tech">${deg.authorityScore} / 100</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full" style="width: ${deg.authorityScore}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-baseline justify-between pt-2 border-t border-cyan-500/20">
+              <div>
+                <span class="text-[11px] text-slate-400 block">官方認証售價</span>
+                <span class="text-2xl font-black text-white">HK$ <span class="text-neonCyan">${deg.priceHKD.toLocaleString()}</span></span>
+              </div>
+              <span class="text-xs font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-1 rounded-lg">
+                R$ ${deg.priceRobux.toLocaleString()}
+              </span>
+            </div>
+
+            <div class="flex gap-2.5">
+              <button onclick="addToCart('${deg.id}')" class="flex-grow bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black py-3 px-4 rounded-xl text-sm shadow-[0_0_20px_rgba(255,210,0,0.35)] transition touch-target-rwd">
+                + 加入購物車
+              </button>
+              <button onclick="openDegreeDetailModal('${deg.id}')" class="px-4 py-3 rounded-xl border border-cyan-400/45 bg-cyan-950/70 hover:bg-cyan-900 text-neonCyan text-xs sm:text-sm font-bold transition touch-target-rwd">
+                修讀大綱
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 1. 「首頁」檢視 (層次豐富、非極簡的未來科幻學府艦橋)
+    function renderHomeView() {
+      const admissionCardsHtml = ADMISSION_RECORDS.map(rec => `
+        <article class="cyber-glass-gold hud-corners rounded-2xl overflow-hidden flex flex-col justify-between card-hover group">
+          <div>
+            <div class="bg-[#050C1D]/90 border-b border-amber-400/25 px-4 py-2.5 flex items-center justify-between text-xs">
+              <span class="font-tech font-bold text-neonCyan tracking-wider">${rec.fileCode} // ${rec.id}</span>
+              <span class="inline-flex items-center space-x-1 bg-amber-400/15 border border-amber-400/50 text-brandYellow font-extrabold px-2.5 py-0.5 rounded-full text-[11px]">
+                <span>✦</span>
+                <span>${rec.statusBadge}</span>
+              </span>
+            </div>
+
+            <div onclick="openLightbox('${rec.imageSrc}', '${rec.caption}')" class="relative bg-[#02050D] p-3 cursor-pointer holo-scan-wrapper">
+              <div class="holo-scan-line"></div>
+              <div class="relative rounded-xl overflow-hidden border border-cyan-400/30 bg-slate-950">
+                <img
+                  src="${rec.imageSrc}"
+                  alt="${rec.caption}"
+                  class="w-full h-80 sm:h-96 object-contain mx-auto group-hover:scale-[1.03] transition duration-500"
+                />
+                <div class="absolute bottom-2 right-2 bg-black/75 border border-cyan-400/40 text-neonCyan text-[11px] font-bold px-2.5 py-1 rounded-lg backdrop-blur-xs flex items-center space-x-1">
+                  <span>🔍</span>
+                  <span>檢視全息認證原圖</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-tech text-cyan-300/80 uppercase tracking-widest block">ADMITTED STUDENT</span>
+                  <h3 class="text-xl sm:text-2xl font-black text-white tracking-wide mt-0.5">
+                    ${rec.studentName}
+                    <span class="ml-2 inline-block align-middle text-xs font-black bg-brandYellow text-cyberBg px-2.5 py-0.5 rounded-md">正取</span>
+                  </h3>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-xl">
+                  🏅
+                </div>
+              </div>
+
+              <div class="bg-[#040B1A]/90 border border-cyan-500/20 rounded-xl p-3.5 space-y-1.5 text-xs sm:text-sm">
+                <div class="flex justify-between gap-2">
+                  <span class="text-slate-400 shrink-0">錄取學府：</span>
+                  <span class="font-bold text-cyan-200 text-right">${rec.university}</span>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <span class="text-slate-400 shrink-0">錄取學系：</span>
+                  <span class="font-extrabold text-brandYellow text-right">${rec.department}</span>
+                </div>
+                <div class="flex justify-between gap-2 pt-1 border-t border-slate-800">
+                  <span class="text-slate-400 shrink-0">校訓宣言：</span>
+                  <span class="text-slate-300 italic text-right">${rec.motto}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5">
+            <button onclick="verifyAdmissionRecord('${rec.id}', '${rec.studentName}', '${rec.department}')" class="w-full py-2.5 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-neonCyan font-bold text-xs sm:text-sm transition flex items-center justify-center space-x-2 touch-target-rwd">
+              <span>🛡️</span>
+              <span>即時核驗區塊鏈學籍憑證</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      const reviewCardsHtml = CUSTOMER_REVIEWS.map(rev => `
+        <article class="snap-start shrink-0 review-card-rwd w-[295px] sm:w-[345px] lg:w-[370px] cyber-glass rounded-2xl p-5 sm:p-6 flex flex-col justify-between card-hover">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center text-brandYellow text-gold-glow text-base tracking-tight" aria-label="5星好評">
+                ★★★★★
+              </div>
+              <span class="inline-flex items-center space-x-1 bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                <span>✓ 已驗證購買</span>
+              </span>
+            </div>
+
+            <div class="mb-3">
+              <span class="inline-block bg-cyan-500/15 border border-cyan-400/30 text-neonCyan text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                🎓 ${rev.degreePurchased}
+              </span>
+            </div>
+
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              「${rev.comment}」
+            </p>
+
+            ${rev.hasImage ? `
+              <div class="mb-4">
+                <div onclick="openLightbox('${rev.imageSrc}', '${rev.imageCaption}')" class="group relative rounded-xl overflow-hidden border border-cyan-400/35 bg-slate-950 cursor-pointer">
+                  <img src="${rev.imageSrc}" alt="${rev.imageCaption}" class="w-full h-36 sm:h-40 object-cover group-hover:scale-105 transition duration-300" />
+                  <div class="absolute inset-0 bg-slate-950/10 group-hover:bg-cyan-950/30 transition flex items-end justify-between p-2">
+                    <span class="bg-black/75 border border-cyan-400/40 text-neonCyan text-[11px] font-bold px-2.5 py-0.5 rounded-md backdrop-blur-xs">
+                      📷 買家實拍曬圖 • 點擊放大
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="pt-3 border-t border-cyan-500/20 flex items-center justify-between text-xs">
+            <div class="flex items-center space-x-2">
+              <span class="w-7 h-7 rounded-full bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-sm">
+                ${rev.avatar}
+              </span>
+              <span class="font-bold text-white">${rev.author}</span>
+            </div>
+            <span class="text-slate-400 font-tech text-[11px]">${rev.date}</span>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <div class="fade-in">
+          <!-- 未來遙測動態跑馬燈條 -->
+          <div class="bg-[#041333]/95 border-b border-cyan-400/30 py-2 overflow-hidden">
+            <div class="ticker-track text-xs font-bold tracking-wider text-cyan-200 space-x-10 px-4">
+              <span class="flex items-center space-x-2"><span class="text-brandYellow">⚡</span><span>大衛校長官方簽章認證：2026 秋季羅布樂思大學錄取通知正式派發中</span></span>
+              <span class="flex items-center space-x-2"><span class="text-neonCyan">🛸</span><span>五大階梯式學位（低級 → 中級 → 高級 → 大學 → 博士）全線開放選購</span></span>
+              <span class="flex items-center space-x-2"><span class="text-emerald-400">🛡️</span><span>支援港幣 HKD 與 Robux 雙軌計價 • 結帳後 0.3 秒全息證書即時寫入</span></span>
+              <span class="flex items-center space-x-2"><span class="text-brandYellow">⚡</span><span>大衛校長官方簽章認證：2026 秋季羅布樂思大學錄取通知正式派發中</span></span>
+              <span class="flex items-center space-x-2"><span class="text-neonCyan">🛸</span><span>五大階梯式學位（低級 → 中級 → 高級 → 大學 → 博士）全線開放選購</span></span>
+              <span class="flex items-center space-x-2"><span class="text-emerald-400">🛡️</span><span>支援港幣 HKD 與 Robux 雙軌計價 • 結帳後 0.3 秒全息證書即時寫入</span></span>
+            </div>
+          </div>
+
+          <!-- 雙欄未來學府指揮艙 Hero 區塊 -->
+          <section class="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 border-b border-cyan-500/25 overflow-hidden">
+            <div class="absolute top-1/3 left-1/4 w-[480px] h-[280px] bg-cyan-500/15 blur-[120px] rounded-full pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-[380px] h-[260px] bg-brandYellow/10 blur-[110px] rounded-full pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
+              <!-- 左側主文案與行動按鈕 -->
+              <div class="lg:col-span-7 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 bg-[#061B44]/90 border border-cyan-400/50 text-neonCyan text-xs font-tech font-bold px-4 py-1.5 rounded-full mb-5 shadow-[0_0_22px_rgba(0,240,255,0.22)]">
+                  <span class="w-2 h-2 rounded-full bg-brandYellow animate-ping"></span>
+                  <span>ROBLOX METAVERSE CAMPUS // 2026</span>
+                </div>
+
+                <h1 class="hero-title-rwd text-2xl sm:text-4xl lg:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-brandYellow text-neon-glow tracking-tight mb-5">
+                  讓羅布樂思學位成就未來
+                </h1>
+
+                <p class="text-sm sm:text-base md:text-lg text-slate-300 mb-7 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  全港最齊全的未來科技羅布樂思學位專賣店，集結<span class="text-brandYellow font-extrabold">大衛校長官方認證</span>、<span class="text-neonCyan font-bold">區塊鏈加密學籍</span>與<span class="text-emerald-300 font-bold">全息即時頒發</span>，打造專屬於您的元宇宙最高學術榮耀。
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 sm:gap-4 mb-9">
+                  <button onclick="navigateTo('shop')" class="w-full sm:w-auto inline-flex items-center justify-center bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black text-base sm:text-lg px-8 py-3.5 rounded-xl shadow-[0_0_30px_rgba(255,210,0,0.45)] transition transform hover:-translate-y-0.5 touch-target-rwd">
+                    立即選購學位 →
+                  </button>
+                  <button onclick="navigateTo('catalog')" class="w-full sm:w-auto inline-flex items-center justify-center bg-[#061D4A]/80 hover:bg-[#092966] border border-cyan-400/55 text-neonCyan font-bold text-base px-7 py-3.5 rounded-xl transition touch-target-rwd">
+                    探索學位圖鑑
+                  </button>
+                </div>
+
+                <!-- 未來 HUD 實時數據統計列 -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="cyber-glass rounded-xl p-3.5 text-center lg:text-left">
+                    <div class="text-lg sm:text-xl font-tech font-black text-neonCyan">5 TIERS</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">低級至博士完整學位</div>
+                  </div>
+                  <div class="cyber-glass rounded-xl p-3.5 text-center lg:text-left">
+                    <div class="text-lg sm:text-xl font-tech font-black text-brandYellow">99.9%</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">羅布樂思大學認證率</div>
+                  </div>
+                  <div class="cyber-glass rounded-xl p-3.5 text-center lg:text-left">
+                    <div class="text-lg sm:text-xl font-tech font-black text-emerald-400">0.3 SEC</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">電子學籍即時寫入</div>
+                  </div>
+                  <div class="cyber-glass rounded-xl p-3.5 text-center lg:text-left">
+                    <div class="text-lg sm:text-xl font-tech font-black text-purple-300">5.0 ★</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">全港畢業生滿分口碑</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 右側：全息軌道 3D 質感學位核心儀表盤 -->
+              <div class="lg:col-span-5 flex justify-center">
+                <div class="relative w-full max-w-md cyber-glass-gold hud-corners rounded-3xl p-6 sm:p-7 animate-float">
+                  <div class="flex items-center justify-between text-[11px] font-tech text-cyan-300 mb-4">
+                    <span>HOLO-CREST // CORE-05</span>
+                    <span class="text-brandYellow font-bold">● ACTIVE</span>
+                  </div>
+
+                  <!-- 旋轉全息軌道徽章 -->
+                  <div class="relative w-48 h-48 sm:w-56 sm:h-56 mx-auto my-2 flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-2 border-dashed border-cyan-400/45 animate-orbit-slow"></div>
+                    <div class="absolute inset-4 rounded-full border border-brandYellow/50 animate-orbit-reverse"></div>
+                    <div class="absolute inset-8 rounded-full bg-gradient-to-br from-[#003B95]/70 to-[#040E26]/90 border border-cyan-300/50 shadow-[0_0_35px_rgba(0,240,255,0.35)] flex flex-col items-center justify-center text-center p-3">
+                      <span class="text-4xl sm:text-5xl mb-1">🎓</span>
+                      <span class="text-[10px] font-tech tracking-widest text-neonCyan">ROBLOXIA</span>
+                      <span class="text-xs sm:text-sm font-black text-brandYellow">最高學術殿堂</span>
+                    </div>
+                  </div>
+
+                  <!-- 底部快速參數讀取條 -->
+                  <div class="mt-4 bg-[#030A1A]/90 border border-cyan-500/25 rounded-xl p-3.5 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="text-slate-400">認證簽發機構</span>
+                      <span class="font-bold text-white">羅布樂思大學註冊處</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span class="text-slate-400">學籍加密協議</span>
+                      <span class="font-tech text-emerald-400">SHA-256 // VERIFIED</span>
+                    </div>
+                    <div class="pt-1">
+                      <a href="#admission-verification" class="block w-full text-center py-2 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-neonCyan font-bold transition">
+                        查看 2026 官方正取錄取榜單 ↓
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 互動全息學位預覽艙 (首頁直接切換體驗 5 大學位) -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-14">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+              <div class="flex items-center space-x-3">
+                <span class="w-1.5 h-7 bg-gradient-to-b from-brandYellow to-neonCyan rounded-full inline-block"></span>
+                <div>
+                  <h2 class="text-xl sm:text-2xl lg:text-3xl font-black text-white">五大未來學位全息預覽艙</h2>
+                  <p class="text-xs sm:text-sm text-slate-400 mt-0.5">點擊下方不同學位等級，即時檢視戰力指數、核心技能與官方定價</p>
+                </div>
+              </div>
+              <span class="text-xs font-tech text-brandYellow tracking-widest">INTERACTIVE TIER SCANNER // 01</span>
+            </div>
+
+            <!-- 5 學位快速切換按鈕列 -->
+            <div class="flex flex-wrap gap-2 mb-5">
+              ${DEGREES.map(d => `
+                <button
+                  data-deg="${d.id}"
+                  onclick="selectHomeDegreePreview('${d.id}')"
+                  class="home-tier-pill ${d.id === selectedPreviewDegreeId
+                    ? 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-brandYellow text-cyberBg shadow-[0_0_16px_rgba(255,210,0,0.45)] transition flex items-center space-x-1.5'
+                    : 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#040E24] border border-cyan-500/30 text-slate-200 hover:border-neonCyan hover:text-neonCyan transition flex items-center space-x-1.5'}"
+                >
+                  <span>${d.icon}</span>
+                  <span>${d.name}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div id="home-degree-preview-box" class="cyber-glass hud-corners rounded-2xl p-5 sm:p-8">
+              ${buildHomeDegreePreviewContent(selectedPreviewDegreeId)}
+            </div>
+          </section>
+
+          <!-- 「為何選擇我們？」未來玻璃擬態三卡片區塊 -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8">
+              <div class="flex items-center space-x-3">
+                <span class="w-1.5 h-7 bg-gradient-to-b from-neonCyan to-brandYellow rounded-full inline-block"></span>
+                <h2 class="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-wide">
+                  為何選擇我們？
+                </h2>
+              </div>
+              <span class="text-xs font-tech text-cyan-400/80 tracking-widest">CORE ADVANTAGES // 02</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+              <div class="cyber-glass hud-corners rounded-2xl p-6 sm:p-8 text-center card-hover">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(255,210,0,0.2)]">
+                  🏆
+                </div>
+                <span class="text-[10px] font-tech text-amber-300/80 tracking-widest block mb-1">AUTH // OFFICIAL</span>
+                <h3 class="text-lg font-extrabold text-brandYellow mb-2">正版官方授權</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  全部學位均由羅布樂思大學及大衛校長正式簽章認證，附獨立加密防偽編號。
+                </p>
+              </div>
+
+              <div class="cyber-glass hud-corners rounded-2xl p-6 sm:p-8 text-center card-hover">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-cyan-400/15 border border-cyan-400/40 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(0,240,255,0.2)]">
+                  🚀
+                </div>
+                <span class="text-[10px] font-tech text-cyan-300/80 tracking-widest block mb-1">SPEED // 0.3 SEC</span>
+                <h3 class="text-lg font-extrabold text-neonCyan mb-2">量子極速送貨頒發</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  香港及全球地區即日下單，結帳後 0.3 秒即時生成高解析度電子學位憑證。
+                </p>
+              </div>
+
+              <div class="cyber-glass hud-corners rounded-2xl p-6 sm:p-8 text-center card-hover">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-purple-400/15 border border-purple-400/40 flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+                  🧠
+                </div>
+                <span class="text-[10px] font-tech text-purple-300/80 tracking-widest block mb-1">MENTOR // 24/7 AI</span>
+                <h3 class="text-lg font-extrabold text-purple-300 mb-2">專業升學與選科諮詢</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  資深 Roblox 創作者與 AI 學術顧問團隊提供一對一升學路線規劃建議。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 官方正取錄取認證 (完整展示 3 張正取海報) -->
+          <section id="admission-verification" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="cyber-glass rounded-3xl p-5 sm:p-8 lg:p-10 border border-amber-400/35 relative overflow-hidden">
+              <div class="absolute -top-24 -right-24 w-72 h-72 bg-brandYellow/10 blur-[90px] rounded-full pointer-events-none"></div>
+              <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-neonCyan/10 blur-[90px] rounded-full pointer-events-none"></div>
+
+              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 relative z-10">
+                <div>
+                  <div class="inline-flex items-center space-x-2 bg-amber-400/15 border border-amber-400/40 text-brandYellow text-xs font-tech font-bold px-3 py-1 rounded-full mb-2.5">
+                    <span>OFFICIAL ADMISSION ARCHIVE • 2026</span>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <span class="w-1.5 h-7 sm:h-8 bg-brandYellow rounded-full inline-block"></span>
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-wide">
+                      官方正取錄取認證 <span class="text-neonCyan font-tech text-base sm:text-xl block sm:inline sm:ml-2">// ADMISSION VERIFICATION</span>
+                    </h2>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300 mt-2 ml-4 max-w-2xl">
+                    以下為本年度經由「羅布樂思學位專賣店」推薦並獲 <strong class="text-brandYellow">羅布樂思大學 (Roblox University)</strong> 正式錄取之傑出學員正取通知實證檔案，點擊圖片可啟動全息大圖檢視。
+                  </p>
+                </div>
+
+                <div id="verification-status-box" class="bg-[#040B1A]/90 border border-cyan-400/40 rounded-xl px-4 py-3 text-xs shrink-0">
+                  <div class="flex items-center space-x-2 text-emerald-400 font-bold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>全息學籍資料庫：已連線 (3 份正取存檔)</span>
+                  </div>
+                  <div id="verification-detail-text" class="text-slate-400 mt-1 font-tech">
+                    點擊下方任意憑證進行即時核驗
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
+                ${admissionCardsHtml}
+              </div>
+            </div>
+          </section>
+
+          <!-- 可滾動「客戶真實反饋」全 5 星評價區塊 -->
+          <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-7">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                  <span class="w-1.5 h-7 bg-neonCyan rounded-full inline-block"></span>
+                  <h2 class="text-xl sm:text-2xl lg:text-3xl font-black text-white">
+                    客戶真實反饋
+                  </h2>
+                  <span class="bg-amber-400/20 border border-amber-400/50 text-brandYellow text-xs font-black px-3 py-1 rounded-full">
+                    ★★★★★ 5.0 滿分好評
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1.5 ml-4">
+                  來自全港 Roblox 學員與畢業生的真實開箱與錄取通知曬圖（支援自動輪播與左右滑動）
+                </p>
+              </div>
+
+              <div class="flex items-center space-x-2 self-end sm:self-auto">
+                <button onclick="scrollReviews(-1)" aria-label="向左滾動評價" class="w-11 h-11 rounded-xl cyber-glass hover:border-neonCyan text-neonCyan hover:bg-cyan-500/20 flex items-center justify-center font-bold transition touch-target-rwd">
+                  ←
+                </button>
+                <button onclick="scrollReviews(1)" aria-label="向右滾動評價" class="w-11 h-11 rounded-xl cyber-glass hover:border-neonCyan text-neonCyan hover:bg-cyan-500/20 flex items-center justify-center font-bold transition touch-target-rwd">
+                  →
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="reviews-scroll-container"
+              onmouseenter="isReviewHovered = true"
+              onmouseleave="isReviewHovered = false"
+              ontouchstart="isReviewHovered = true"
+              ontouchend="isReviewHovered = false"
+              class="flex space-x-4 sm:space-x-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4 pt-1 scroll-smooth"
+            >
+              ${reviewCardsHtml}
+            </div>
+
+            <!-- 精選 5 大學位快速行動面板 -->
+            <div class="mt-10 sm:mt-12 cyber-glass-gold hud-corners rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 sm:gap-6">
+              <div>
+                <span class="text-xs font-tech font-bold uppercase tracking-wider text-cyberBg bg-brandYellow px-3 py-1 rounded-full">
+                  ALL 5 DEGREES AVAILABLE
+                </span>
+                <h3 class="text-lg sm:text-2xl font-black text-white mt-2.5">從低級入門到博士殿堂，一步步解鎖元宇宙最高榮譽！</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">支援港幣（HKD）與 Robux 雙重計價，隨時加入購物車輕鬆選購並頒發電子證書。</p>
+              </div>
+              <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-3 shrink-0">
+                <button onclick="navigateTo('catalog')" class="w-full sm:w-auto px-5 py-3 rounded-xl border border-cyan-400/50 bg-cyan-950/60 text-neonCyan font-bold text-sm hover:bg-cyan-900/70 transition text-center touch-target-rwd">
+                  查看學位圖鑑
+                </button>
+                <button onclick="navigateTo('shop')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-brandYellow to-amber-400 text-cyberBg font-black text-sm hover:from-brandYellowHover hover:to-amber-300 shadow-[0_0_20px_rgba(255,210,0,0.3)] transition text-center touch-target-rwd">
+                  前往商店選購 →
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // 2. 「選購學位」分頁檢視 (加入戰力指數條與詳細檢視彈窗)
+    function renderShopView() {
+      const cardsHtml = DEGREES.map((item, idx) => `
+        <div class="cyber-glass hud-corners rounded-2xl overflow-hidden flex flex-col justify-between card-hover">
+          <div>
+            <!-- 頂部學位全息視覺橫幅 -->
+            <div class="bg-gradient-to-r from-[#091E4A] via-[#0E2B6B] to-[#08183A] border-b border-cyan-400/25 p-5 sm:p-6 text-white relative">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${item.badgeColor}">
+                  ${item.rank}
+                </span>
+                <span class="text-[11px] text-cyan-300 font-tech font-bold">${item.rarity}</span>
+              </div>
+              <div class="mt-4 flex items-center space-x-3.5 sm:space-x-4">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 bg-cyan-400/15 backdrop-blur-xs rounded-xl flex items-center justify-center text-2xl sm:text-3xl border border-cyan-400/40 shadow-[0_0_15px_rgba(0,240,255,0.2)] shrink-0">
+                  ${item.icon}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-lg sm:text-xl font-black text-brandYellow text-gold-glow tracking-wide truncate">${item.name}</h3>
+                  <p class="text-xs text-cyan-200/80 mt-0.5 truncate">${item.englishName}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 專屬離線高清電子證書縮圖 -->
+            <div onclick="openLightbox('${item.certImageUri}', '${item.name} — 官方全息電子證書')" class="px-5 sm:px-6 pt-5 cursor-pointer group">
+              <div class="rounded-xl overflow-hidden border border-cyan-500/30 relative">
+                <img src="${item.certImageUri}" alt="${item.name}全息電子證書" class="w-full h-auto object-cover group-hover:scale-[1.03] transition duration-300" />
+                <span class="absolute bottom-2 right-2 bg-black/75 border border-cyan-400/40 text-neonCyan text-[10px] font-bold px-2 py-0.5 rounded-md">
+                  🔍 放大證書
+                </span>
+              </div>
+            </div>
+
+            <!-- 商品介紹、戰力指數條與技能標籤 -->
+            <div class="p-5 sm:p-6 space-y-4">
+              <p class="text-sm text-slate-300 leading-relaxed">
+                ${item.shortDesc}
+              </p>
+
+              <!-- 學術戰力與認受度儀表條 -->
+              <div class="bg-[#040B1A]/90 border border-cyan-500/20 rounded-xl p-3 space-y-2">
+                <div>
+                  <div class="flex justify-between text-[11px] font-bold mb-1">
+                    <span class="text-slate-400">元宇宙戰力指數</span>
+                    <span class="text-neonCyan font-tech">${item.powerIndex}%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full" style="width: ${item.powerIndex}%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11px] font-bold mb-1">
+                    <span class="text-slate-400">官方學歷認受度</span>
+                    <span class="text-brandYellow font-tech">${item.authorityScore}%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full" style="width: ${item.authorityScore}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${item.skills.map(skill => `
+                  <span class="text-xs bg-cyan-950/80 border border-cyan-500/30 text-cyan-200 font-medium px-2.5 py-1 rounded-lg">
+                    ✓ ${skill}
+                  </span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- 價格與加入購物車按鈕 -->
+          <div class="px-5 sm:px-6 pb-5 sm:pb-6 pt-4 border-t border-cyan-500/20 bg-[#040A18]/80">
+            <div class="flex items-baseline justify-between mb-4">
+              <div>
+                <span class="text-xs text-slate-400 block">官方售價</span>
+                <span class="text-xl sm:text-2xl font-black text-white">HK$ <span class="text-neonCyan">${item.priceHKD.toLocaleString()}</span></span>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-slate-400 block">Robux 折算</span>
+                <span class="text-xs sm:text-sm font-extrabold text-emerald-300 bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 rounded-md">
+                  R$ ${item.priceRobux.toLocaleString()}
+                </span>
+              </div>
+            </div>
+
+            <div class="flex space-x-2">
+              <button onclick="addToCart('${item.id}')" class="flex-grow bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black py-2.5 px-4 rounded-xl shadow-[0_0_16px_rgba(255,210,0,0.3)] transition flex items-center justify-center space-x-1.5 active:scale-95 touch-target-rwd">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+                </svg>
+                <span>加入購物車</span>
+              </button>
+              <button onclick="openDegreeDetailModal('${item.id}')" title="查看詳細修讀內容" class="px-3.5 py-2.5 rounded-xl border border-cyan-400/40 bg-cyan-950/60 hover:bg-cyan-900/80 text-neonCyan text-sm font-bold transition touch-target-rwd">
+                詳情
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
+            <div>
+              <div class="flex items-center space-x-3 mb-2">
+                <span class="w-1.5 h-7 bg-brandYellow rounded-full inline-block"></span>
+                <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-white">選購學位專區 <span class="text-neonCyan font-tech text-base sm:text-lg">// DEGREE STORE</span></h1>
+              </div>
+              <p class="text-sm sm:text-base text-slate-300">
+                全店共有 5 款大衛校長官方認證羅布樂思學位供您選購，下單後即時頒發電子全息證書。
+              </p>
+            </div>
+            <button onclick="toggleCart(true)" class="w-full sm:w-auto self-start md:self-auto bg-cyan-950/80 hover:bg-cyan-900 border border-cyan-400/50 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-[0_0_18px_rgba(0,240,255,0.2)] transition flex items-center justify-center space-x-2 touch-target-rwd">
+              <span class="text-neonCyan">檢視購物車結帳</span>
+              <span class="bg-brandYellow text-cyberBg text-xs font-black px-2 py-0.5 rounded-full">${getTotalItems()}</span>
+            </button>
+          </div>
+
+          <div class="shop-grid-rwd grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+            ${cardsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. 「學位圖鑑」分頁檢視 (加入晉升路線樹與詳細修讀模組)
+    function renderCatalogView() {
+      const roadmapHtml = DEGREES.map((d, i) => `
+        <div class="cyber-glass rounded-xl p-4 text-center relative flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] font-tech text-neonCyan block mb-1">STAGE 0${i + 1}</span>
+            <div class="text-2xl sm:text-3xl my-1">${d.icon}</div>
+            <div class="text-xs sm:text-sm font-black text-brandYellow">${d.name}</div>
+            <div class="text-[11px] text-slate-400 mt-1">HK$ ${d.priceHKD.toLocaleString()}</div>
+          </div>
+          <button onclick="addToCart('${d.id}')" class="mt-3 w-full py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 text-neonCyan text-xs font-bold transition">
+            + 選購
+          </button>
+        </div>
+      `).join('');
+
+      const listHtml = DEGREES.map((item, idx) => `
+        <div class="cyber-glass hud-corners rounded-2xl p-5 sm:p-8 flex flex-col lg:flex-row gap-6 lg:items-center justify-between card-hover">
+          <div class="flex-grow space-y-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-2xl sm:text-3xl">${item.icon}</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-lg sm:text-2xl font-black text-brandYellow">${idx + 1}. ${item.name}</h2>
+                  <span class="text-xs font-extrabold px-2.5 py-1 rounded-full ${item.badgeColor}">${item.rank}</span>
+                </div>
+                <p class="text-xs text-cyan-300/80 font-tech mt-0.5">${item.englishName} • ${item.rarity}</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              ${item.shortDesc}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div class="bg-[#040B1A]/90 rounded-xl p-4 border border-cyan-500/20">
+                <h4 class="text-xs font-extrabold text-neonCyan uppercase tracking-wider mb-2">📚 核心修讀模組</h4>
+                <ul class="space-y-1.5 text-sm text-slate-300">
+                  ${item.curriculum.map(c => `<li class="flex items-start space-x-2"><span class="text-brandYellow font-bold">▸</span><span>${c}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <div class="bg-[#07142E]/90 rounded-xl p-4 border border-amber-400/25 flex flex-col justify-between">
+                <div>
+                  <h4 class="text-xs font-extrabold text-brandYellow uppercase tracking-wider mb-1.5">🎯 適合對象</h4>
+                  <p class="text-sm text-slate-300 mb-3">${item.targetAudience}</p>
+                </div>
+                <div>
+                  <h4 class="text-xs font-extrabold text-neonCyan uppercase tracking-wider mb-1.5">🌳 解鎖技能矩陣</h4>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${item.skills.map(s => `<span class="bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-xs font-bold px-2.5 py-1 rounded-md">${s}</span>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="w-full lg:w-56 shrink-0 bg-[#040A18] rounded-xl p-4 sm:p-5 border border-cyan-400/30 text-center flex flex-col justify-center">
+            <span class="text-xs text-slate-400">官方認證費用</span>
+            <div class="text-xl sm:text-2xl font-black text-white my-1">HK$ <span class="text-neonCyan">${item.priceHKD.toLocaleString()}</span></div>
+            <div class="text-xs font-bold text-emerald-400 mb-4">或 R$ ${item.priceRobux.toLocaleString()}</div>
+            <button onclick="addToCart('${item.id}')" class="w-full bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black py-3 px-4 rounded-xl text-sm shadow-xs transition touch-target-rwd">
+              立即報讀選購
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+          <div class="flex items-center space-x-3 mb-3">
+            <span class="w-1.5 h-7 bg-neonCyan rounded-full inline-block"></span>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-white">羅布樂思學位圖鑑 <span class="text-brandYellow font-tech text-base sm:text-lg">// CODEX</span></h1>
+          </div>
+          <p class="text-sm sm:text-base text-slate-300 mb-6">
+            深入了解五大階梯式未來學位體系的晉升路線圖、修讀大綱、適合對象與專屬技能認證。
+          </p>
+
+          <!-- 五階晉升路線矩陣 -->
+          <div class="cyber-glass-gold rounded-2xl p-4 sm:p-6 mb-8">
+            <div class="text-xs font-tech font-bold text-brandYellow tracking-widest mb-3">
+              ACADEMIC PROGRESSION ROADMAP // LV.1 → LV.5
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              ${roadmapHtml}
+            </div>
+          </div>
+
+          <div class="space-y-5 sm:space-y-6">
+            ${listHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. 「關於我們」分頁檢視
+    function renderAboutView() {
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+          <div class="flex items-center space-x-3 mb-6">
+            <span class="w-1.5 h-7 bg-brandYellow rounded-full inline-block"></span>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-white">關於羅布樂思學位專賣店</h1>
+          </div>
+
+          <div class="cyber-glass hud-corners rounded-2xl p-6 sm:p-10 space-y-6">
+            <div class="flex flex-col md:flex-row items-center text-center md:text-left gap-6 sm:gap-8">
+              <div class="w-20 h-20 sm:w-24 sm:h-24 bg-cyan-500/15 border-2 border-neonCyan text-brandYellow rounded-2xl flex items-center justify-center text-4xl sm:text-5xl shrink-0 shadow-[0_0_25px_rgba(0,240,255,0.25)]">
+                🏫
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-2xl font-extrabold text-brandYellow mb-2">
+                  全港首創未來科技羅布樂思學位專賣店
+                </h2>
+                <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                  「羅布樂思學位專賣店」立足香港，致力於為廣大 Roblox 愛好者、Obby 跑酷高手以及 Studio 獨立遊戲開發者提供最具權威性與榮譽感的階梯式學位認證服務。無論您是剛學會跳躍的新手，還是精通 Luau 腳本與 3D 建模的資深創作人，都能在這裡獲得代表您實力的專屬官方學位！
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-cyan-500/20">
+              <div class="bg-[#040B1A] border border-cyan-500/25 p-5 rounded-xl text-center">
+                <div class="text-2xl sm:text-3xl font-black text-neonCyan mb-1">5 大等級</div>
+                <div class="text-xs font-bold text-slate-400">低級至博士完整升學階梯</div>
+              </div>
+              <div class="bg-[#040B1A] border border-amber-400/25 p-5 rounded-xl text-center">
+                <div class="text-2xl sm:text-3xl font-black text-brandYellow mb-1">100% 即時</div>
+                <div class="text-xs font-bold text-slate-400">下單結帳秒速頒發電子證書</div>
+              </div>
+              <div class="bg-[#040B1A] border border-purple-400/25 p-5 rounded-xl text-center">
+                <div class="text-2xl sm:text-3xl font-black text-purple-300 mb-1">24/7 在線</div>
+                <div class="text-xs font-bold text-slate-400">全天候自助選購與學籍查詢</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. 「聯絡我們」分頁檢視
+    function renderContactView() {
+      return `
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in">
+          <div class="flex items-center space-x-3 mb-6">
+            <span class="w-1.5 h-7 bg-neonCyan rounded-full inline-block"></span>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-black text-white">聯絡我們 &amp; 升學諮詢</h1>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-6 sm:gap-8">
+            <div class="md:col-span-2 cyber-glass-gold hud-corners rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+              <div class="space-y-5">
+                <h2 class="text-lg sm:text-xl font-extrabold text-brandYellow">香港未來學務註冊處</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  不確定該報讀「羅布樂思高級學位」還是直上「大學學位」？歡迎隨時傳送訊號，我們的資深導師將為您提供一對一建議！
+                </p>
+                <div class="space-y-3 text-sm pt-2 text-slate-200">
+                  <div class="flex items-center space-x-3">
+                    <span class="text-neonCyan">📍</span>
+                    <span>香港九龍量子數碼教育中心 88 室</span>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <span class="text-neonCyan">🕒</span>
+                    <span>星期一至日 10:00 - 22:00</span>
+                  </div>
+                  <div class="flex items-center space-x-3">
+                    <span class="text-neonCyan">📧</span>
+                    <span>admission@robloxdegree.hk</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 pt-4 border-t border-amber-400/20 text-xs text-amber-200/80">
+                * 全系列學位均附設加密電子防偽編號與官方認證簽章。
+              </div>
+            </div>
+
+            <div class="md:col-span-3 cyber-glass rounded-2xl p-6 sm:p-8">
+              <h3 class="text-lg font-extrabold text-neonCyan mb-4">傳送加密查詢訊息</h3>
+              <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-bold text-slate-300 mb-1">您的羅布樂思暱稱 / 姓名</label>
+                  <input type="text" required placeholder="例如：Builderman_HK" class="w-full px-4 py-3 rounded-xl bg-[#040B1A] border border-cyan-500/30 text-white placeholder-slate-500 focus:outline-none focus:border-neonCyan text-sm" />
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-slate-300 mb-1">感興趣的學位課程</label>
+                  <select class="w-full px-4 py-3 rounded-xl bg-[#040B1A] border border-cyan-500/30 text-white focus:outline-none focus:border-neonCyan text-sm">
+                    ${DEGREES.map(d => `<option value="${d.name}">${d.name} (${d.rank})</option>`).join('')}
+                    <option value="other">其他升學路線諮詢</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-sm font-bold text-slate-300 mb-1">查詢內容</label>
+                  <textarea rows="4" required placeholder="請輸入您的問題或想了解的修讀細節..." class="w-full px-4 py-3 rounded-xl bg-[#040B1A] border border-cyan-500/30 text-white placeholder-slate-500 focus:outline-none focus:border-neonCyan text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black py-3.5 rounded-xl shadow-[0_0_20px_rgba(255,210,0,0.3)] transition touch-target-rwd">
+                  送出查詢訊息
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- 單一學位全息詳情彈窗 ---
+    function openDegreeDetailModal(degId) {
+      const deg = DEGREES.find(d => d.id === degId);
+      if (!deg) return;
+
+      const content = document.getElementById('degree-detail-content');
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-cyan-500/25">
+          <div class="flex items-center space-x-3">
+            <span class="text-3xl sm:text-4xl">${deg.icon}</span>
+            <div>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${deg.badgeColor}">${deg.rank}</span>
+              <h3 class="text-xl sm:text-2xl font-black text-brandYellow mt-1">${deg.name}</h3>
+              <p class="text-xs font-tech text-cyan-300">${deg.englishName}</p>
+            </div>
+          </div>
+          <button onclick="closeDegreeDetailModal()" aria-label="關閉詳情" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-cyan-300 flex items-center justify-center font-bold shrink-0">✕</button>
+        </div>
+
+        <div class="py-4 space-y-4 text-sm">
+          <div class="rounded-xl overflow-hidden border border-cyan-400/35">
+            <img src="${deg.certImageUri}" alt="${deg.name}官方證書" class="w-full h-auto object-cover" />
+          </div>
+
+          <p class="text-slate-300 leading-relaxed">${deg.shortDesc}</p>
+
+          <div class="bg-[#040B1A] border border-cyan-500/25 rounded-xl p-4">
+            <h4 class="text-xs font-extrabold text-neonCyan uppercase tracking-wider mb-2">📚 官方修讀大綱</h4>
+            <ul class="space-y-1.5 text-slate-300">
+              ${deg.curriculum.map(c => `<li class="flex items-start space-x-2"><span class="text-brandYellow font-bold">▸</span><span>${c}</span></li>`).join('')}
+            </ul>
+          </div>
+
+          <div class="bg-[#07142E] border border-amber-400/25 rounded-xl p-4">
+            <h4 class="text-xs font-extrabold text-brandYellow uppercase tracking-wider mb-1">🎯 適合對象</h4>
+            <p class="text-slate-300">${deg.targetAudience}</p>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-cyan-500/25 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div>
+            <span class="text-xs text-slate-400 block">官方售價</span>
+            <span class="text-xl font-black text-white">HK$ <span class="text-neonCyan">${deg.priceHKD.toLocaleString()}</span> <span class="text-xs text-emerald-400 font-bold">(R$ ${deg.priceRobux.toLocaleString()})</span></span>
+          </div>
+          <button onclick="addToCart('${deg.id}'); closeDegreeDetailModal();" class="w-full sm:w-auto bg-gradient-to-r from-brandYellow to-amber-400 hover:from-brandYellowHover hover:to-amber-300 text-cyberBg font-black px-6 py-3 rounded-xl shadow-[0_0_20px_rgba(255,210,0,0.35)] transition touch-target-rwd">
+            立即加入購物車
+          </button>
+        </div>
+      `;
+
+      document.getElementById('degree-detail-modal').classList.remove('hidden');
+    }
+
+    function closeDegreeDetailModal() {
+      document.getElementById('degree-detail-modal').classList.add('hidden');
+    }
+
+    // --- AI 升學導師終端互動 ---
+    function toggleAiAdvisor(forceState) {
+      const panel = document.getElementById('ai-advisor-panel');
+      if (typeof forceState === 'boolean') {
+        panel.classList.toggle('hidden', !forceState);
+      } else {
+        panel.classList.toggle('hidden');
+      }
+    }
+
+    function askAiAdvisor(topic) {
+      const box = document.getElementById('ai-advisor-messages');
+      if (!box) return;
+
+      let question = '';
+      let reply = '';
+
+      if (topic === 'newbie') {
+        question = '我是新手玩家，應該由哪個學位開始？';
+        reply = '建議從 <strong class="text-brandYellow">「羅布樂思低級學位 (HK$ 180)」</strong> 起步！能快速掌握 Obby 跑酷技巧與帳號防詐騙保護，之後再直升中級學位。';
+      } else if (topic === 'dev') {
+        question = '我想學寫 Luau 腳本開發遊戲，推薦哪款？';
+        reply = '強烈推薦 <strong class="text-neonCyan">「羅布樂思高級學位」</strong> 或直接報讀 <strong class="text-brandYellow">「羅布樂思大學學位」</strong>，完整涵蓋 Client-Server 架構與 DataStore 存檔系統！';
+      } else {
+        question = '「羅布樂思博士學位」有什麼專屬榮譽？';
+        reply = '<strong class="text-purple-300">「羅布樂思博士學位」</strong> 是全店最高殿堂級榮譽（戰力指數 100%），象徵百萬級現象遊戲架構師與大衛校長最高學術認證！';
+      }
+
+      box.innerHTML += `
+        <div class="bg-cyan-500/15 border border-cyan-400/30 rounded-xl p-2.5 text-right text-cyan-200 font-bold">
+          ${question}
+        </div>
+        <div class="bg-[#040B1A]/95 border border-amber-400/35 rounded-xl p-3 text-slate-200 leading-relaxed">
+          🤖 ${reply}
+        </div>
+      `;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // --- 互動學籍憑證核驗邏輯 ---
+    function verifyAdmissionRecord(id, name, dept) {
+      const box = document.getElementById('verification-detail-text');
+      if (box) {
+        box.innerHTML = `<span class="text-brandYellow font-bold">已核驗 ${id}：${name}（${dept}）正取資格有效 ✓</span>`;
+      }
+      showToast(`學籍核驗通過！檔案 ${id}（${name}）為羅布樂思大學正式錄取生。`);
+    }
+
+    // --- 購物車功能邏輯 ---
+
+    function addToCart(degreeId) {
+      const existing = cart.find(item => item.id === degreeId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ id: degreeId, quantity: 1 });
+      }
+      updateCartUI();
+      if (currentPage === 'shop') {
+        renderPage();
+      }
+      const degree = DEGREES.find(d => d.id === degreeId);
+      showToast(`已將「${degree.name}」加入量子購物車！`);
+    }
+
+    function updateQuantity(degreeId, delta) {
+      const index = cart.findIndex(item => item.id === degreeId);
+      if (index === -1) return;
+
+      cart[index].quantity += delta;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      if (currentPage === 'shop') {
+        renderPage();
+      }
+    }
+
+    function getTotalItems() {
+      return cart.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function updateCartUI() {
+      const totalCount = getTotalItems();
+      document.getElementById('cart-badge-desktop').textContent = totalCount;
+      document.getElementById('cart-badge-mobile').textContent = totalCount;
+
+      const itemsContainer = document.getElementById('cart-items-container');
+      const checkoutBtn = document.getElementById('checkout-btn');
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-slate-400">
+            <span class="text-5xl mb-3">🎓</span>
+            <p class="font-bold text-slate-200">購物車目前是空的</p>
+            <p class="text-xs mt-1 mb-5">快去選購適合您的羅布樂思學位吧！</p>
+            <button onclick="toggleCart(false); navigateTo('shop')" class="bg-cyan-500/20 border border-cyan-400/50 text-neonCyan text-xs font-bold px-5 py-3 rounded-xl hover:bg-cyan-500/30 transition touch-target-rwd">
+              前往選購學位
+            </button>
+          </div>
+        `;
+        document.getElementById('cart-total-count').textContent = '0 項';
+        document.getElementById('cart-total-robux').textContent = 'R$ 0';
+        document.getElementById('cart-total-hkd').textContent = 'HK$ 0';
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      let totalHKD = 0;
+      let totalRobux = 0;
+
+      itemsContainer.innerHTML = cart.map(entry => {
+        const deg = DEGREES.find(d => d.id === entry.id);
+        const subHKD = deg.priceHKD * entry.quantity;
+        const subRobux = deg.priceRobux * entry.quantity;
+        totalHKD += subHKD;
+        totalRobux += subRobux;
+
+        return `
+          <div class="bg-[#0A1630] border border-cyan-500/30 rounded-xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center space-x-3 min-w-0">
+              <div class="w-11 h-11 bg-cyan-950 rounded-lg border border-cyan-400/30 flex items-center justify-center text-2xl shrink-0">
+                ${deg.icon}
+              </div>
+              <div class="min-w-0">
+                <h4 class="text-sm font-extrabold text-brandYellow truncate">${deg.name}</h4>
+                <p class="text-xs text-slate-400">HK$ ${deg.priceHKD.toLocaleString()} / R$ ${deg.priceRobux.toLocaleString()}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-2 shrink-0">
+              <button onclick="updateQuantity('${deg.id}', -1)" aria-label="減少數量" class="w-8 h-8 rounded-lg bg-[#040B1A] border border-cyan-400/40 text-neonCyan font-bold hover:bg-cyan-950 flex items-center justify-center">-</button>
+              <span class="w-6 text-center text-sm font-extrabold text-white">${entry.quantity}</span>
+              <button onclick="updateQuantity('${deg.id}', 1)" aria-label="增加數量" class="w-8 h-8 rounded-lg bg-[#040B1A] border border-cyan-400/40 text-neonCyan font-bold hover:bg-cyan-950 flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total-count').textContent = `${totalCount} 項`;
+      document.getElementById('cart-total-robux').textContent = `R$ ${totalRobux.toLocaleString()}`;
+      document.getElementById('cart-total-hkd').textContent = `HK$ ${totalHKD.toLocaleString()}`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        updateCartUI();
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    // 結帳並彈出正式全息學位頒發確認憑證
+    function handleCheckout() {
+      if (cart.length === 0) return;
+
+      const nameInput = document.getElementById('student-engrave-name');
+      const recipient = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : '羅布樂思傑出學員';
+      document.getElementById('cert-recipient-name').textContent = recipient;
+
+      const certList = document.getElementById('certificate-list');
+      certList.innerHTML = cart.map(entry => {
+        const deg = DEGREES.find(d => d.id === entry.id);
+        return `
+          <div class="flex items-center justify-between text-sm py-1.5 border-b border-cyan-500/20 last:border-none">
+            <span class="font-bold text-white">${deg.icon} ${deg.name}</span>
+            <span class="text-xs font-extrabold bg-brandYellow text-cyberBg px-2.5 py-0.5 rounded-md">x ${entry.quantity} 份</span>
+          </div>
+        `;
+      }).join('');
+
+      const randomCode = Math.floor(10000 + Math.random() * 90000);
+      document.getElementById('cert-serial').textContent = `RBX-2026-${randomCode}`;
+
+      cart = [];
+      if (nameInput) nameInput.value = '';
+      updateCartUI();
+      toggleCart(false);
+      if (currentPage === 'shop') {
+        renderPage();
+      }
+
+      document.getElementById('certificate-modal').classList.remove('hidden');
+    }
+
+    function closeCertificateModal() {
+      document.getElementById('certificate-modal').classList.add('hidden');
+    }
+
+    // 聯絡表單送出
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      event.target.reset();
+      showToast('加密訊息已傳送，學務專員將於 24 小時內回覆！');
+    }
+
+    // --- 客戶反饋水平滾動與大圖預覽控制 ---
+
+    function initReviewCarousel() {
+      stopReviewAutoScroll();
+      reviewAutoScrollTimer = setInterval(() => {
+        if (isReviewHovered || currentPage !== 'home') return;
+        const container = document.getElementById('reviews-scroll-container');
+        if (!container) return;
+
+        const maxScrollLeft = container.scrollWidth - container.clientWidth;
+        if (container.scrollLeft >= maxScrollLeft - 10) {
+          container.scrollTo({ left: 0, behavior: 'smooth' });
+        } else {
+          container.scrollBy({ left: 340, behavior: 'smooth' });
+        }
+      }, 3600);
+    }
+
+    function stopReviewAutoScroll() {
+      if (reviewAutoScrollTimer) {
+        clearInterval(reviewAutoScrollTimer);
+        reviewAutoScrollTimer = null;
+      }
+    }
+
+    function scrollReviews(direction) {
+      const container = document.getElementById('reviews-scroll-container');
+      if (!container) return;
+      const maxScrollLeft = container.scrollWidth - container.clientWidth;
+      if (direction > 0 && container.scrollLeft >= maxScrollLeft - 10) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && container.scrollLeft <= 10) {
+        container.scrollTo({ left: maxScrollLeft, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: direction * 340, behavior: 'smooth' });
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('image-lightbox-modal');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '全息認證原圖預覽';
+      modal.classList.remove('hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('image-lightbox-modal').classList.add('hidden');
+    }
+
+    // 自訂未來科幻 Toast 通知元件
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-[#07142E]/95 backdrop-blur-md text-white text-sm font-bold px-4 py-3 rounded-xl shadow-[0_0_24px_rgba(0,240,255,0.28)] border border-neonCyan/50 flex items-center space-x-2.5 fade-in';
+      toast.innerHTML = `<span class="text-brandYellow">⚡</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // 初始化應用程式
+    window.addEventListener('DOMContentLoaded', () => {
+      updateNavHighlight();
+      renderPage();
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
